@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<main>
+    <section>
+    <h1>Register as User</h1>
+    <form action="{{url_for('user_register')}}" method="POST">
+        <label for="full_name">Enter Your Full Name:</label>
+        <input type="text" id="full_name" name="user_name" required> <br>
+
+        <label for="user_email">Email:</label>
+        <input type="email" id="user_email" name="user_email" placeholder="abc@gmail.com" required> <br>
+
+        <label for="user_phone">Contact:</label>
+        <input type="text" id="user_phone" name="user_phone" required> <br>
+
+        <label for="user_age">Enter Your Age:</label>
+        <input type="number" id="user_age" name="user_age" required> <br>
+         
+        <p>Select Your Gender:</p>
+        <label for="male">Male</label>
+        <input type="radio" id="male" name="user_gender" value="male" required> <br>
+        <label for="female">Female</label>
+        <input type="radio" id="female" name="user_gender" value="female" required> <br>
+
+        <label for="set-password">Password:</label>
+        <input type="password" id="set-password" name="user_password" required>
+
+        <label for="confirm-password">Confirm Password:</label>
+        <input type="password" id="confirm-password" name="confirm_password" required>
+
+        <button type="submit" id="submit">Register</button>
+    </form>
+
+    <p>Already Have an account?</p>
+    <a href="{{ url_for('login') }}">Login</a>
+  
+
+
+    </section>
+</main>
+
+{% endblock %}

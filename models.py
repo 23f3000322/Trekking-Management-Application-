@@ -16,7 +16,7 @@ class Admin(db.Model):
     status = db.Column(db.String(100), nullable=False , default='active')
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-class staff(db.Model):
+class Staff(db.Model):
     
     __tablename__ = 'trek_staff'
     
@@ -25,11 +25,12 @@ class staff(db.Model):
     staff_email = db.Column(db.String(100), unique=True , nullable=False)
     staff_password = db.Column(db.String(100), nullable=False)
     staff_phone = db.Column(db.String(100), unique=True,  nullable=False)
-    status = db.Column(db.String(100), nullable=False , default='active')
+    gender = db.Column(db.String(50), nullable=False)
+    status = db.Column(db.String(100), nullable=False , default='pending')
     is_approved = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime , default=datetime.utcnow)
     
-class user(db.Model):
+class User(db.Model):
     
     __tablename__ = 'users'
     
@@ -43,7 +44,7 @@ class user(db.Model):
     created_at = db.Column(db.DateTime , default=datetime.utcnow)
     status = db.Column(db.String(100), nullable=False , default='active')
     
-class trek(db.Model):
+class Trek(db.Model):
     
     __tablename__ = 'trek_details'
     
@@ -59,7 +60,7 @@ class trek(db.Model):
     staff_id = db.Column(db.Integer, db.ForeignKey("trek_staff.staff_id"))
     created_at = db.Column(db.DateTime , default=datetime.utcnow)
     
-class booking(db.Model):
+class Booking(db.Model):
     
     __tablename__ = 'booking'
     

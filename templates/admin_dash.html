@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>List of pending staff</h2>
+
+{% for staff in pending_staff %}
+
+<table border="2">
+    <tr>
+        <th>Name</th>
+        <th>Eamil</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    <tr>
+        <td>{{staff.staff_name}}</td>
+        <td>{{staff.staff_email}}</td>
+        <td>{{staff.status}}</td>
+        <td> <a href="{{url_for('approve_staff' , staff_id=staff.staff_id)}}">Approve</a></td>
+    </tr>
+</table>
+
+
+
+{% endfor %}
+
+<a href="{{url_for('logout')}}">Logout</a>
+
+
+{% endblock %}

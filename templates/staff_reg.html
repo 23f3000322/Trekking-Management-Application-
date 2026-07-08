@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<main>
+    <section>
+    <h1>Register as Staff</h1>
+    <form action="{{url_for('staff_register')}}" method="POST">
+        <label for="full_name">Enter Your Full Name:</label>
+        <input type="text" id="full_name" name="staff_name" required> <br>
+
+        <label for="staff_email">Email:</label>
+        <input type="email" id="staff_email" name="staff_email" placeholder="abc@gmail.com" required> <br>
+
+        <label for="staff_phone">Contact:</label>
+        <input type="text" id="staff_phone" name="staff_phone" required> <br>
+         
+        <p>Select Your Gender:</p>
+        <label for="male">Male</label>
+        <input type="radio" id="male" name="staff_gender" value="male" required> <br>
+        <label for="female">Female</label>
+        <input type="radio" id="female" name="staff_gender" value="female" required> <br>
+
+        <label for="set-password">Password:</label>
+        <input type="password" id="set-password" name="staff_password" required>
+
+        <label for="confirm-password">Confirm Password:</label>
+        <input type="password" id="confirm-password" name="confirm_password" required>
+
+        <button type="submit" id="submit">Register</button>
+    </form>
+
+    <p>Already Have an account?</p>
+    <a href="{{ url_for('login') }}">Login</a>
+    </section>
+</main>
+
+{% endblock %}

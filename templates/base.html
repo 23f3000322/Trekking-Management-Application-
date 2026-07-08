@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trekking Management System</title>
+    
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+</head>
+<body>
+    <nav><a href="{{url_for('home')}}">Home</a>
+        <a href="{{url_for('about')}}">About</a>
+        <a href="{{url_for('login')}}">Login</a>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+    
+    <footer>
+        <p>© 2026 Trekking Management Application</p>
+    </footer>
+
+</body>
+</html>
