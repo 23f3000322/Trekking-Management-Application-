@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Manage Users</h2>
+
+<a href="{{ url_for('admin_dashboard') }}">Home</a> |
+<a href="{{ url_for('active_users') }}">Active Users</a> |
+<a href="{{ url_for('blocked_users') }}">Blocked Users</a>
+<br>
+
+<table border="1">
+
+<tr>
+    <th>User ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+
+{% for user in all_users %}
+
+<tr>
+    <td>{{ user.user_id }}</td>
+    <td>{{ user.user_name }}</td>
+    <td>{{ user.user_email }}</td>
+    <td>{{ user.user_phone }}</td>
+    <td>{{ user.status }}</td>
+    <td>
+        {% if user.status == "active" %}
+<a href="{{ url_for('block_user', user_id=user.user_id) }}">
+    Block
+</a>
+{% elif user.status == "blocked" %}
+<a href="{{ url_for('unblock_user', user_id=user.user_id) }}">
+    Unblock
+</a>
+{% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

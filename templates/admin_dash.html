@@ -1,30 +1,43 @@
 {% extends "base.html" %}
 
 {% block content %}
+<h2>Admin Dashboard</h2>
+<nav>
+<a href="{{url_for('manage_treks')}}">TREKS</a>
+<a href="{{url_for('manage_staff')}}">STAFF</a>
+<a href="{{url_for('manage_users')}}">USERS</a>
+</nav>
 
-<h2>List of pending staff</h2>
+{{total_trek}} <br>
+{{total_staff}} <br>
+{{total_users}} <br>
+{{total_bookings}} <br>
 
-{% for staff in pending_staff %}
+<h3>Recent Bookings</h3>
 
-<table border="2">
+<table border="1">
     <tr>
-        <th>Name</th>
-        <th>Eamil</th>
+        <th>Booking ID</th>
+        <th>User ID</th>
+        <th>Trek ID</th>
+        <th>Booking Date</th>
         <th>Status</th>
-        <th>Action</th>
     </tr>
 
+    {% for booking in recent_bookings %}
+
     <tr>
-        <td>{{staff.staff_name}}</td>
-        <td>{{staff.staff_email}}</td>
-        <td>{{staff.status}}</td>
-        <td> <a href="{{url_for('approve_staff' , staff_id=staff.staff_id)}}">Approve</a></td>
+        <td>{{ booking.booking_id }}</td>
+        <td>{{ booking.user_id }}</td>
+        <td>{{ booking.trek_id }}</td>
+        <td>{{ booking.booking_date }}</td>
+        <td>{{ booking.booking_status }}</td>
     </tr>
+
+    {% endfor %}
 </table>
 
 
-
-{% endfor %}
 
 <a href="{{url_for('logout')}}">Logout</a>
 

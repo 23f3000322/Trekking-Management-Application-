@@ -54,10 +54,12 @@ class Trek(db.Model):
     difficulty = db.Column(db.String(100), nullable=False)
     duration = db.Column(db.Integer, nullable=False)
     available_slots = db.Column(db.Integer, nullable=False)
+    trek_description = db.Column(db.String(150), nullable=False)
     start_date = db.Column(db.DateTime , nullable=False)
     end_date = db.Column(db.DateTime, nullable=False)
     status = db.Column(db.String(100), nullable=False , default='active')
     staff_id = db.Column(db.Integer, db.ForeignKey("trek_staff.staff_id"))
+    staff = db.relationship('Staff', backref='treks')
     created_at = db.Column(db.DateTime , default=datetime.utcnow)
     
 class Booking(db.Model):

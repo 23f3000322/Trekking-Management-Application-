@@ -1,5 +1,6 @@
 from flask import Flask , render_template , request , redirect , url_for , session
-from models import db , Admin , User , Staff
+from models import db , Admin , User , Staff , Trek , Booking
+from datetime import datetime
 
 app = Flask(__name__)
 app.secret_key = "trek_key"
@@ -27,17 +28,8 @@ with app.app_context():
 
         db.session.add(new_admin)
         db.session.commit()
-  
-    
-@app.route('/')
-def home():
-    return render_template('home.html')
-
-@app.route('/about')
-def about():
-    return render_template('about.html')
-
-@app.route('/login' , methods=['GET','POST'])
+     
+@app.route('/' , methods=['GET','POST'])
 def login():
     if request.method == 'POST':
         role= request.form['role']
@@ -158,18 +150,28 @@ def staff_register():
                     db.session.add(new_staff)
                     db.session.commit()
                     print("staff registered Successfully")
-    
     return render_template('staff_reg.html')
 
 @app.route('/admin_dashboard')
 def admin_dashboard():
-    
     if session.get('role') != 'admin':
         return redirect(url_for('login'))
+    total_trek = Trek.query.count()
+    total_staff = Staff.query.count()
+    total_users = User.query.count()
+    total_bookings = Booking.query.count()
     
-    pending_staff = Staff.query.filter_by(is_approved=False).all()
+    recent_bookings = Booking.query.order_by(Booking.booking_id.desc()).limit(5).all()
     
-    return render_template('admin_dash.html', pending_staff=pending_staff)
+    return render_template('admin_dash.html',
+                           total_trek=total_trek ,
+                           total_staff=total_staff,
+                           total_users=total_users ,
+                           total_bookings=total_bookings,
+                           recent_bookings=recent_bookings
+                           )
+    
+    
 
 @app.route('/user_dashboard')
 def user_dashboard():
@@ -184,13 +186,12 @@ def staff_dashboard():
     return render_template('staff_dash.html')
 
 @app.route('/approve_staff/<int:staff_id>')
-def approve_staff(staff_id):
+def ap_staff(staff_id):
     approved_staff = Staff.query.filter_by(staff_id=staff_id).first()
     approved_staff.is_approved = True
     approved_staff.status = 'Active'
     
     db.session.commit()
-    
     return redirect(url_for('admin_dashboard'))
 
 
@@ -198,6 +199,223 @@ def approve_staff(staff_id):
 def logout():
     session.clear()
     return redirect(url_for('login'))
+
+@app.route('/add_trek' , methods=['GET','POST'])
+def add_trek():
+    if session.get('role') != 'admin':
+        return redirect(url_for('login'))
+    
+    if request.method == 'POST':
+        trek_name = request.form['trek_name']
+        trek_description = request.form['trek_description']
+        trek_location = request.form['location']
+        trek_difficulty = request.form['difficulty']
+        trek_duration = request.form['duration']
+        trek_avail_slots = request.form['available_slots']
+        trek_start = request.form['start_date']
+        trek_start = datetime.strptime(trek_start, "%Y-%m-%dT%H:%M")
+        trek_end = request.form['end_date']
+        trek_end = datetime.strptime(trek_end, "%Y-%m-%dT%H:%M")
+        trek_status = request.form['status']
+        trek_staff = request.form['staff_id']
+        
+        new_trek = Trek(
+            trek_name=trek_name,
+            trek_description = trek_description,
+            location = trek_location ,
+            difficulty = trek_difficulty,
+            duration = trek_duration,
+            available_slots = trek_avail_slots,
+            start_date = trek_start,
+            end_date = trek_end,
+            status = trek_status ,
+            staff_id = trek_staff
+            
+        )
+        db.session.add(new_trek)
+        db.session.commit()
+        print("Trek added Successfully")  
+        
+    approved_staff = Staff.query.filter_by(is_approved=True).all()
+    return render_template('add_trek.html',approved_staff=approved_staff)
+
+
+
+
+
+
+
+
+@app.route('/manage_treks')
+def manage_treks():
+    if session.get('role') != 'admin':
+        return redirect(url_for('login'))
+    all_treks = Trek.query.all()
+    return render_template('manage_treks.html', all_treks=all_treks)
+
+
+
+
+
+
+
+
+@app.route('/edit_trek/<int:trek_id>', methods=['GET','POST'])
+def edit_trek(trek_id):
+    if session.get('role') != 'admin':
+        return redirect(url_for('login'))
+    trek = Trek.query.filter_by(trek_id=trek_id).first()
+    if request.method == 'POST':
+        
+        trek.staff_id = request.form['staff_id']
+        trek.trek_name = request.form['trek_name']
+        trek.trek_description = request.form['trek_description']
+        trek.location = request.form['location']
+        trek.difficulty = request.form['difficulty']
+        trek.duration = request.form['duration']
+        trek.available_slots = request.form['available_slots']
+
+        trek.start_date = request.form['start_date']
+        trek.start_date = datetime.strptime(trek.start_date,"%Y-%m-%dT%H:%M")
+
+        trek.end_date = request.form['end_date']
+        trek.end_date = datetime.strptime(trek.end_date,"%Y-%m-%dT%H:%M")
+
+        trek.status = request.form['status']
+
+        db.session.commit()
+        return redirect(url_for('manage_treks'))
+    approved_staff = Staff.query.filter_by(is_approved=True).all()
+    return render_template('add_trek.html', trek=trek , approved_staff=approved_staff)
+
+
+
+
+@app.route('/delete_trek/<int:trek_id>')
+def delete_trek(trek_id):
+
+    if session.get('role') != 'admin':
+        return redirect(url_for('login'))
+
+    trek = Trek.query.filter_by(trek_id=trek_id).first()
+
+    db.session.delete(trek)
+    db.session.commit()
+
+    return redirect(url_for('manage_treks'))
+    
+    
+    
+
+    
+@app.route('/manage_staff')
+def manage_staff():
+    if session.get('role') != 'admin':
+        return redirect(url_for('login'))
+    return redirect(url_for('pending_staff'))
+
+
+@app.route('/manage_staff/pending')
+def pending_staff():
+
+    all_staff = Staff.query.filter_by(is_approved=False , status='Pending').all()
+    return render_template(
+        'manage_staff.html',
+        all_staff=all_staff,
+        page ="pending"
+    )
+
+
+@app.route('/manage_staff/approved')
+def approved_staff_page():
+    
+    all_staff = Staff.query.filter_by(is_approved=True).all()
+    
+    return render_template( "manage_staff.html", all_staff=all_staff , page='approved')
+
+
+
+@app.route('/manage_staff/approve/<int:staff_id>')
+def approve_staff(staff_id):
+    approved_staff = Staff.query.filter_by(staff_id=staff_id).first()
+    approved_staff.is_approved = True
+    approved_staff.status = 'Active'
+    
+    db.session.commit()
+    return redirect(url_for('approved_staff_page'))
+
+    
+@app.route('/manage_staff/blocked')
+def blocked_staff_page():
+
+    all_staff = Staff.query.filter_by(status='Blocked').all()
+
+    return render_template(
+        'manage_staff.html',
+        all_staff=all_staff,
+        page="blocked"
+    )
+
+@app.route('/manage_staff/block/<int:staff_id>')
+def block_staff(staff_id):
+    block_staff = Staff.query.filter_by(staff_id=staff_id).first()
+    block_staff.is_approved = False
+    block_staff.status = 'Blocked'
+    
+    db.session.commit()
+    return redirect(url_for('blocked_staff_page'))
+
+
+
+@app.route('/manage_users')
+def manage_users():
+    if session.get('role') != 'admin':
+        return redirect(url_for('login'))
+    return redirect(url_for('active_users'))
+
+    
+@app.route('/manage_users/active')
+def active_users():
+
+    if session.get('role') != 'admin':
+        return redirect(url_for('login'))
+    all_users = User.query.filter_by(status="active").all()
+    return render_template(
+        'manage_users.html',
+        all_users=all_users,
+        page='active'
+    )
+    
+@app.route('/manage_users/blocked')
+def blocked_users():
+    if session.get('role') != 'admin':
+        return redirect(url_for('login'))
+    all_users = User.query.filter_by(status="blocked").all()
+    return render_template(
+        'manage_users.html',
+        all_users=all_users,
+        page='blocked'
+    )
+    
+@app.route('/block_user/<int:user_id>')
+def block_user(user_id):
+
+    user = User.query.filter_by(user_id=user_id).first()
+    user.status = "blocked"
+    db.session.commit()
+    return redirect(url_for('active_users'))
+
+@app.route('/unblock_user/<int:user_id>')
+def unblock_user(user_id):
+    user = User.query.filter_by(user_id=user_id).first()
+    user.status = "active"
+    db.session.commit()
+    return redirect(url_for('blocked_users'))
+
+
+    
+    
+    
 
 if __name__ == '__main__':
     app.run(debug=True)
