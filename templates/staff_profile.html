@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>My Profile</h2>
+
+<form method="POST">
+
+    <label>Name</label><br>
+    <input type="text"
+           name="staff_name"
+           value="{{ staff.staff_name }}"><br><br>
+
+    <label>Email</label><br>
+    <input type="email"
+           name="staff_email"
+           value="{{ staff.staff_email }}"><br><br>
+
+    <label>Phone</label><br>
+    <input type="text"
+           name="staff_phone"
+           value="{{ staff.staff_phone }}"><br><br>
+
+    <label>Gender</label><br>
+    <input type="text"
+           name="gender"
+           value="{{ staff.gender }}"><br><br>
+
+    <button type="submit">
+        Update Profile
+    </button>
+
+</form>
+
+{% endblock %}

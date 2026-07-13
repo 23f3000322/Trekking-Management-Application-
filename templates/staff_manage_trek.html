@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<a href="{{ url_for('staff_dashboard') }}">Home</a>
+<h2>{{ trek.trek_name }}</h2>
+<p>Location : {{ trek.location }}</p>
+<p>Available Slots : {{ trek.available_slots }}</p>
+<p>Status : {{ trek.status }}</p>
+
+
+
+<h3>Update Available Slots</h3>
+<form action="{{ url_for('update_slots', trek_id=trek.trek_id) }}" method="POST">
+    <input
+        type="number"
+        name="available_slots"
+        value="{{ trek.available_slots }}"
+        required
+    >
+    <button type="submit">Update Slots</button>
+</form>
+
+<h3>Update Trek Status</h3>
+
+<form action="{{ url_for('update_trek_status', trek_id=trek.trek_id) }}" method="POST">
+
+    <select name="status">
+
+        <option value="Open">Open</option>
+        <option value="Closed">Closed</option>
+        <option value="Started">Started</option>
+        <option value="Ongoing">Ongoing</option>
+        <option value="Completed">Completed</option>
+
+    </select>
+
+    <button type="submit">Update Status</button>
+
+</form>
+
+
+<h3>Change Trek Progress</h3>
+
+<a href="{{ url_for('start_trek', trek_id=trek.trek_id) }}">
+    <button>Start Trek</button>
+</a>
+
+<a href="{{ url_for('ongoing_trek', trek_id=trek.trek_id) }}">
+    <button>Ongoing Trek</button>
+</a>
+
+<a href="{{ url_for('complete_trek', trek_id=trek.trek_id) }}">
+    <button>Complete Trek</button>
+</a>
+
+
+
+
+
+
+
+
+
+
+
+
+<h3>Participants</h3>
+
+<table border="1">
+
+<tr>
+    <th>Booking ID</th>
+    <th>User ID</th>
+    <th>Trek ID</th>
+    <th>Status</th>
+
+</tr>
+
+{% for booking in bookings %}
+
+<tr>
+    <td>{{ booking.booking_id }}</td>
+    <td>{{ booking.user_id }}</td>
+    <td>{{ booking.trek_id }}</td>
+    <td>{{ booking.booking_status }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

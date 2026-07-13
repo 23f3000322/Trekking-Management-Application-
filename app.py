@@ -179,11 +179,156 @@ def user_dashboard():
         return redirect(url_for('login'))
     return render_template('user_dash.html')
 
+
+#Staff dash yaha se start kiya hai
+
 @app.route('/staff_dashboard')
 def staff_dashboard():
-    if session.get('role') != 'staff':
-        return redirect(url_for('login'))
-    return render_template('staff_dash.html')
+
+    if session.get("role") != "staff":
+        return redirect(url_for("login"))
+    staff = Staff.query.filter_by(
+        staff_id=session.get("staff_id")
+    ).first()
+    assigned_treks = Trek.query.filter_by(
+        staff_id=staff.staff_id
+    ).all()
+    total_treks = len(assigned_treks)
+    open_treks = Trek.query.filter_by(
+        staff_id=staff.staff_id,
+        status="Open"
+    ).count()
+    total_participants = 0
+    return render_template(
+        "staff_dash.html",
+        total_treks=total_treks,
+        open_treks=open_treks,
+        total_participants=total_participants
+    )
+    
+@app.route('/staff_treks')
+def staff_treks():
+
+    if session.get("role") != "staff":
+        return redirect(url_for("login"))
+
+    all_treks = Trek.query.filter_by(
+        staff_id=session.get("staff_id")).all()
+
+    return render_template(
+        "staff_treks.html",
+        all_treks=all_treks
+    )
+    
+@app.route('/staff_manage_trek/<int:trek_id>')
+def staff_manage_trek(trek_id):
+
+    if session.get("role") != "staff":
+        return redirect(url_for("login"))
+
+    trek = Trek.query.filter_by(
+        trek_id=trek_id,
+        staff_id=session.get("staff_id")
+    ).first()
+    
+    if trek is None:
+        return redirect(url_for("staff_treks"))
+
+    bookings = Booking.query.filter_by(
+        trek_id=trek_id
+    ).all()
+
+    return render_template(
+        "staff_manage_trek.html",
+        trek=trek,
+        bookings=bookings
+    )
+    
+@app.route('/update_slots/<int:trek_id>', methods=['POST'])
+def update_slots(trek_id):
+
+    if session.get("role") != "staff":
+        return redirect(url_for("login"))
+
+    trek = Trek.query.filter_by(
+        trek_id=trek_id,
+        staff_id=session.get("staff_id")
+    ).first()
+
+    trek.available_slots = request.form["available_slots"]
+
+    db.session.commit()
+
+    return redirect(url_for("staff_manage_trek", trek_id=trek_id))
+
+
+@app.route('/update_trek_status/<int:trek_id>', methods=['POST'])
+def update_trek_status(trek_id):
+
+    if session.get("role") != "staff":
+        return redirect(url_for("login"))
+    trek = Trek.query.filter_by(
+        trek_id=trek_id,
+        staff_id=session.get("staff_id")
+    ).first()
+    trek.status = request.form["status"]
+    db.session.commit()
+    return redirect(url_for("staff_manage_trek", trek_id=trek_id))
+
+@app.route('/start_trek/<int:trek_id>')
+def start_trek(trek_id):
+
+    trek = Trek.query.get_or_404(trek_id)
+    trek.status = "Started"
+    db.session.commit()
+    return redirect(url_for('staff_manage_trek', trek_id=trek_id))
+
+@app.route('/ongoing_trek/<int:trek_id>')
+def ongoing_trek(trek_id):
+
+    trek = Trek.query.get_or_404(trek_id)
+    trek.status = "Ongoing"
+    db.session.commit()
+    return redirect(url_for('staff_manage_trek', trek_id=trek_id))
+
+@app.route('/complete_trek/<int:trek_id>')
+def complete_trek(trek_id):
+
+    trek = Trek.query.get_or_404(trek_id)
+    trek.status = "Completed"
+    db.session.commit()
+    return redirect(url_for('staff_manage_trek', trek_id=trek_id))
+
+          #staff profile colmn starts kiya hai
+@app.route('/staff_profile', methods=['GET', 'POST'])
+def staff_profile():
+
+    if session.get("role") != "staff":
+        return redirect(url_for("login"))
+
+    staff = Staff.query.get(session.get("staff_id"))
+
+    if request.method == "POST":
+
+        staff.staff_name = request.form["staff_name"]
+        staff.staff_email = request.form["staff_email"]
+        staff.staff_phone = request.form["staff_phone"]
+        staff.gender = request.form["gender"]
+
+        db.session.commit()
+
+        return redirect(url_for("staff_profile"))
+
+    return render_template(
+        "staff_profile.html",
+        staff=staff
+    )
+
+
+
+
+
+
 
 @app.route('/approve_staff/<int:staff_id>')
 def ap_staff(staff_id):
@@ -243,7 +388,7 @@ def add_trek():
 
 
 
-
+# manage treks yaha se start hota hai
 
 
 @app.route('/manage_treks')
@@ -296,17 +441,14 @@ def delete_trek(trek_id):
 
     if session.get('role') != 'admin':
         return redirect(url_for('login'))
-
     trek = Trek.query.filter_by(trek_id=trek_id).first()
-
     db.session.delete(trek)
     db.session.commit()
-
     return redirect(url_for('manage_treks'))
     
     
     
-
+# Manage staff yaha se start hot ahai
     
 @app.route('/manage_staff')
 def manage_staff():
@@ -365,7 +507,7 @@ def block_staff(staff_id):
     db.session.commit()
     return redirect(url_for('blocked_staff_page'))
 
-
+#manage users yaha se start hota hai
 
 @app.route('/manage_users')
 def manage_users():
@@ -412,9 +554,6 @@ def unblock_user(user_id):
     db.session.commit()
     return redirect(url_for('blocked_users'))
 
-
-    
-    
     
 
 if __name__ == '__main__':
