@@ -2,9 +2,24 @@
 
 {% block content %}
 
-<h2>User dashboard</h2>
-<p>Welcome user</p>
+<h2>User Dashboard</h2>
 
-<a href="{{url_for('logout')}}">Logout</a>
+<h3>Welcome {{ session['user_name'] }}</h3>
+<p>Total Bookings : {{ total_bookings }}</p>
+<p>Active Bookings : {{ active_bookings }}</p>
+<p>Completed Treks : {{ completed_treks }}</p>
 
+<hr>
+<a href="{{ url_for('available_treks') }}">
+    View Available Treks
+</a><br>
+<a href="{{ url_for('user_bookings') }}">
+    My Bookings
+</a><br>
+<a href="{{ url_for('user_profile') }}">
+    My Profile
+</a><br>
+<a href="{{ url_for('logout') }}">
+    Logout
+</a>
 {% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>My Profile</h2>
+<table border="1">
+<tr>
+    <td><b>Name</b></td>
+    <td>{{ user.user_name }}</td>
+</tr>
+<tr>
+    <td><b>Email</b></td>
+    <td>{{ user.user_email }}</td>
+</tr>
+<tr>
+    <td><b>Phone</b></td>
+    <td>{{ user.user_phone }}</td>
+</tr>
+<tr>
+    <td><b>Age</b></td>
+    <td>{{ user.age }}</td>
+</tr>
+<tr>
+    <td><b>Gender</b></td>
+    <td>{{ user.gender }}</td>
+</tr>
+<tr>
+    <td><b>Status</b></td>
+    <td>{{ user.status }}</td>
+</tr>
+</table>
+<br>
+
+<a href="{{ url_for('user_edit_profile') }}">Edit Profile</a>
+<a href="{{ url_for('user_dashboard') }}">Back to Dashboard</a>
+
+{% endblock %}

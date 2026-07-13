@@ -51,12 +51,14 @@ def login():
                 print("Admin Not Found")
                    
         elif role =="user":
+                
             user = User.query.filter_by(user_email=email).first()
             
             if user:
                 if user.user_password == password:
                     session['role'] = 'user'
                     session['user_id'] = user.user_id
+                    session['user_name'] = user.user_name
                     return redirect(url_for('user_dashboard'))
                 else:
                     print("Wrong Password")
@@ -171,13 +173,142 @@ def admin_dashboard():
                            recent_bookings=recent_bookings
                            )
     
-    
+    ## User dash yaha se start kiya hai
 
 @app.route('/user_dashboard')
 def user_dashboard():
-    if session.get('role') != 'user':
-        return redirect(url_for('login'))
-    return render_template('user_dash.html')
+    if session.get("role") != "user":
+        return redirect(url_for("login"))
+
+    total_bookings = Booking.query.filter_by(
+        user_id=session.get("user_id")
+    ).count()
+
+    active_bookings = Booking.query.filter_by(
+        user_id=session.get("user_id"),
+        booking_status="Booked"
+    ).count()
+
+    completed_treks = Booking.query.filter_by(
+        user_id=session.get("user_id"),
+        booking_status="Completed"
+    ).count()
+
+    return render_template(
+        "user_dash.html",
+        total_bookings=total_bookings,
+        active_bookings=active_bookings,
+        completed_treks=completed_treks
+    )
+    
+    
+@app.route('/available_treks')
+def available_treks():
+
+    if session.get("role") != "user":
+        return redirect(url_for("login"))
+
+    treks = Trek.query.filter_by(
+        status="Open"
+    ).all()
+
+    return render_template(
+        "available_treks.html",
+        treks=treks
+    )
+    
+@app.route("/book_trek/<int:trek_id>")
+def book_trek(trek_id):
+    if session.get("role") != "user":
+        return redirect(url_for("login"))
+    
+    user_id = session.get("user_id")
+    
+    trek = Trek.query.get_or_404(trek_id)
+    
+    existing_booking = Booking.query.filter_by(
+    user_id=user_id,
+    trek_id=trek_id).first()
+
+    if existing_booking:
+        return redirect(url_for("available_treks"))
+    
+    if trek.status != "Open":
+        return redirect(url_for("available_treks"))
+
+    if trek.available_slots <= 0:
+        return redirect(url_for("available_treks"))
+    
+    new_booking = Booking(
+        user_id=user_id,
+        trek_id=trek_id,
+        booking_status="Booked"
+    )
+    
+    trek.available_slots -= 1
+    
+    db.session.add(new_booking)
+    db.session.commit()
+    return redirect(url_for("user_dashboard"))
+
+
+@app.route("/my_bookings")
+def user_bookings():
+
+    if session.get("role") != "user":
+        return redirect(url_for("login"))
+
+    user_id = session.get("user_id")
+
+    bookings = Booking.query.filter_by(user_id=user_id).all()
+
+    return render_template(
+        "user_bookings.html",
+        bookings=bookings
+    )
+    
+@app.route("/user_profile")
+def user_profile():
+
+    if session.get("role") != "user":
+        return redirect(url_for("login"))
+
+    user = User.query.get(session.get("user_id"))
+
+    return render_template(
+        "user_profile.html",
+        user=user
+    )
+    
+@app.route("/user_edit_profile", methods=["GET", "POST"])
+def user_edit_profile():
+
+    if session.get("role") != "user":
+        return redirect(url_for("login"))
+
+    user = User.query.get(session.get("user_id"))
+
+    if request.method == "POST":
+
+        user.user_name = request.form["user_name"]
+        user.user_phone = request.form["user_phone"]
+        user.age = request.form["age"]
+        user.gender = request.form["gender"]
+
+        db.session.commit()
+
+        return redirect(url_for("user_profile"))
+
+    return render_template("user_edit_profile.html", user=user)
+
+
+
+
+
+
+
+
+
 
 
 #Staff dash yaha se start kiya hai

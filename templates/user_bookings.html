@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>My Bookings</h2>
+
+<table border="1">
+<tr>
+    <th>Booking ID</th>
+    <th>Trek ID</th>
+    <th>Booking Date</th>
+    <th>Status</th>
+</tr>
+
+{% for booking in bookings %}
+<tr>
+    <td>{{ booking.booking_id }}</td>
+    <td>{{ booking.trek.trek_name }}</td>
+    <td>{{ booking.booking_date }}</td>
+    <td>{{ booking.booking_status }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

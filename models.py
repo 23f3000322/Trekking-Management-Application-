@@ -69,8 +69,11 @@ class Booking(db.Model):
     booking_id = db.Column(db.Integer , primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.user_id"))
     trek_id = db.Column(db.Integer, db.ForeignKey("trek_details.trek_id"))
-    booking_date = db.Column(db.DateTime , nullable=False)
+    booking_date = db.Column(db.DateTime , nullable=False , default=datetime.utcnow)
     booking_status = db.Column(db.String(50), nullable=False)
+    
+    user = db.relationship('User', backref='bookings')
+    trek = db.relationship('Trek', backref='bookings')
     
 
     

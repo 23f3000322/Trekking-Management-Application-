@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Available Treks</h2>
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Trek Name</th>
+    <th>Location</th>
+    <th>Difficulty</th>
+    <th>Available Slots</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for trek in treks %}
+<tr>
+    <td>{{ trek.trek_id }}</td>
+    <td>{{ trek.trek_name }}</td>
+    <td>{{ trek.location }}</td>
+    <td>{{ trek.difficulty }}</td>
+    <td>{{ trek.available_slots }}</td>
+    <td>{{ trek.status }}</td>
+    <td>
+        <a href="{{ url_for('book_trek', trek_id=trek.trek_id) }}">
+            Book
+        </a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
