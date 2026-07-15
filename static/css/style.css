@@ -1,0 +1,61 @@
+body{
+    background:#d0e3f7;
+    font-family:Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container{
+    margin-top:30px;
+}
+
+h1,h2,h3{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+table{
+    margin-top:20px;
+}
+
+footer{
+    text-align:center;
+    margin-top:40px;
+    padding:15px;
+    background:#212529;
+    color:white;
+}
+
+.btn{
+    margin-top:10px;
+}
+
+form{
+    margin-bottom:20px;
+}
+
+input,select{
+    margin-bottom:15px;
+}
+
+.table,
+.table th,
+.table td {
+    border: 2px solid #444 !important;
+}
+
+.table thead th {
+    background-color: #343a40;
+    color: white;
+}
+
+.table tbody tr:hover {
+    background-color: #f2f2f2;
+}
+
+main{
+    flex: 1;
+}
+

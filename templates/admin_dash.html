@@ -1,45 +1,78 @@
 {% extends "base.html" %}
-
 {% block content %}
 <h2>Admin Dashboard</h2>
+
 <nav>
-<a href="{{url_for('manage_treks')}}">TREKS</a>
-<a href="{{url_for('manage_staff')}}">STAFF</a>
-<a href="{{url_for('manage_users')}}">USERS</a>
+<div class="mb-4">
+
+    <a href="{{ url_for('manage_treks') }}" class="btn btn-primary">Treks</a>
+    <a href="{{ url_for('manage_staff') }}" class="btn btn-success">Staff</a>
+    <a href="{{ url_for('manage_users') }}" class="btn btn-warning">Users</a>
+    <a href="{{ url_for('admin_booking_history') }}" class="btn btn-info">Bookings</a>
+
+</div>
 </nav>
 
-{{total_trek}} <br>
-{{total_staff}} <br>
-{{total_users}} <br>
-{{total_bookings}} <br>
+
+<div class="row text-center mb-4">
+
+<h3>Statistics</h3>
+    <div class="col">
+        <div class="border border-dark rounded p-3 bg-primary text-white">
+            <h5>Total Treks</h5>
+            <h2>{{ total_trek }}</h2>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="border border-dark rounded p-3 bg-success text-white">
+            <h5>Total Staff</h5>
+            <h2>{{ total_staff }}</h2>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="border border-dark rounded p-3 bg-warning text-white">
+            <h5>Total Users</h5>
+            <h2>{{ total_users }}</h2>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="border border-dark rounded p-3 bg-info text-white">
+            <h5>Total Bookings</h5>
+            <h2>{{ total_bookings }}</h2>
+        </div>
+    </div>
+
+</div>
 
 <h3>Recent Bookings</h3>
 
-<table border="1">
-    <tr>
-        <th>Booking ID</th>
-        <th>User ID</th>
-        <th>Trek ID</th>
-        <th>Booking Date</th>
-        <th>Status</th>
-    </tr>
+<table class="table table-bordered table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Booking ID</th>
+            <th>User Name</th>
+            <th>Trek Name</th>
+            <th>Booking Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
 
+    <tbody>
     {% for booking in recent_bookings %}
-
-    <tr>
-        <td>{{ booking.booking_id }}</td>
-        <td>{{ booking.user_id }}</td>
-        <td>{{ booking.trek_id }}</td>
-        <td>{{ booking.booking_date }}</td>
-        <td>{{ booking.booking_status }}</td>
-    </tr>
-
+        <tr>
+            <td>{{ booking.booking_id }}</td>
+            <td>{{ booking.user.user_name }}</td>
+            <td>{{ booking.trek.trek_name if booking.trek else "Deleted Trek" }}</td>
+            <td>{{ booking.booking_date }}</td>
+            <td>{{ booking.booking_status }}</td>
+        </tr>
     {% endfor %}
+    </tbody>
 </table>
 
-
-
-<a href="{{url_for('logout')}}">Logout</a>
-
+<a href="{{url_for('logout')}}" class="btn btn-danger">Logout</a>
 
 {% endblock %}

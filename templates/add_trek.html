@@ -1,43 +1,41 @@
 {% extends 'base.html' %}
-
 {% block content %}
 
-<h2>Add New Trek</h2>
+<h2 class="text-center mb-4">Add New Trek</h2>
+<a href="{{url_for('manage_treks')}}" class="btn btn-secondary mb-3">Back</a>
+<form method="POST" class="w-75 mx-auto">
+    <label class="form-label" for="trek_name">Trek Name</label>
+    <input type="text" id="trek_name" name="trek_name" value="{{trek.trek_name if trek else ''}}" class="form-control" required>
 
-<form method="POST">
-    <label for="trek_name">Trek Name</label>
-    <input type="text" id="trek_name" name="trek_name" value="{{trek.trek_name if trek else ''}}" required><br>
+    <label class="form-label" for="trek_description">Trek Description</label>
+    <input type="text" id="trek_description" name="trek_description" value="{{trek.trek_description if trek else ''}}" class="form-control" required>
 
-    <label for="trek_description">Trek Description</label>
-    <input type="text" id="trek_description" name="trek_description" value="{{trek.trek_description if trek else ''}}" required><br>
+    <label class="form-label" for="location">Location</label>
+    <input type="text" id="location" name="location" value="{{trek.location if trek else ''}}" class="form-control" required>
 
-    <label for="location">Location</label>
-    <input type="text" id="location" name="location" value="{{trek.location if trek else ''}}" required><br>
-
-    <label for="difficulty">Difficulty</label>
-    <select name="difficulty" id="difficulty" value="{{trek.difficulty if trek else ''}}" required>
+    <label class="form-label" for="difficulty">Difficulty</label>
+    <select name="difficulty" id="difficulty" value="{{trek.difficulty if trek else ''}}" class="form-select" required>
         <option>Easy</option>
         <option>Moderate</option>
         <option>Hard</option>
-    </select><br>
+    </select>
 
-    <label for="duration">Duration</label>
-    <input type="number" id="duration" name="duration" value="{{trek.duration if trek else ''}}" required><br>
+    <label class="form-label" for="duration">Duration</label>
+    <input type="number" id="duration" name="duration" value="{{trek.duration if trek else ''}}" class="form-control" required>
 
-    <label for="available_slots">Available Slots</label>
-    <input type="number" id="available_slots" name="available_slots" value="{{trek.available_slots if trek else ''}}" required><br>
+    <label class="form-label" for="available_slots">Available Slots</label>
+    <input type="number" id="available_slots" name="available_slots" value="{{trek.available_slots if trek else ''}}" class="form-control" required>
 
-    <label for="start_date">Start Date</label>
-    <input type="datetime-local" id="start_date" name="start_date" value="{{trek.start_date if trek else ''}}" required><br>
+    <label class="form-label" for="start_date">Start Date</label>
+    <input type="datetime-local" id="start_date" name="start_date" value="{{trek.start_date if trek else ''}}" class="form-control" required>
 
-    <label for="end_date">End Date</label>
-    <input type="datetime-local" id="end_date" name="end_date" value="{{trek.end_date if trek else ''}}" required><br>
+    <label class="form-label" for="end_date">End Date</label>
+    <input type="datetime-local" id="end_date" name="end_date" value="{{trek.end_date if trek else ''}}" class="form-control" required>
 
-
-<label for="staff_id">Assign Staff</label>
-
-<select name="staff_id" id="staff_id">
+<label class="form-label" for="staff_id">Assign Staff</label>
+<select name="staff_id" id="staff_id" class="form-select" required>
     <option value="">Select Staff</option>
+
     {% for staff in approved_staff %}
     <option value="{{ staff.staff_id }}"
     {% if trek and trek.staff_id == staff.staff_id %}
@@ -45,18 +43,18 @@
     {% endif %}>
         {{ staff.staff_name }}
     </option>
-
     {% endfor %}
 
 </select>
-    <label for="trek_status">Status</label>
-    <select name="status" id="trek_status" required>
+
+    <label class="form-label" for="trek_status">Status</label>
+    <select name="status" id="trek_status" class="form-select" required>
+
         <option>Open</option>
         <option>Closed</option>
-    </select><br>
+        
+    </select>
 
-    <button type="submit">Add Trek</button>
-
+    <button type="submit" class="btn btn-success">Add Trek</button>
 </form>
-
 {% endblock %}

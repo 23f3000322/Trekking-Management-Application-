@@ -1,24 +1,52 @@
 {% extends "base.html" %}
 {% block content %}
 
-<h2>My Bookings</h2>
+<h2 class="text-center mb-4">My Bookings</h2>
 
-<table border="1">
-<tr>
+<a href="{{url_for('user_dashboard')}}" class="btn btn-secondary">Dashboard</a> <br><br>
+
+<form method="GET">
+    <select name="filter" class="form-select">
+        <option value="">All</option>
+        <option value="Booked">Booked</option>
+        <option value="Cancelled">Cancelled</option>
+    </select>
+
+    <button type="submit" class="btn btn-success">Filter</button>
+</form>
+
+<table class="table table-bordered table-striped table-hover">
+<tr class="table-dark">
     <th>Booking ID</th>
-    <th>Trek ID</th>
+    <th>Trek Name</th>
     <th>Booking Date</th>
     <th>Status</th>
+    <th>Actions</th>
 </tr>
 
 {% for booking in bookings %}
 <tr>
     <td>{{ booking.booking_id }}</td>
-    <td>{{ booking.trek.trek_name }}</td>
+    <td>{{ booking.trek.trek_name if booking.trek else "Deleted Trek" }}</td>
     <td>{{ booking.booking_date }}</td>
-    <td>{{ booking.booking_status }}</td>
-</tr>
 
+    <td>
+    {% if booking.booking_status == "Booked" %}
+    <span class="text-primary">Booked</span>
+    {% elif booking.booking_status == "Completed" %}
+    <span class="text-success">Completed</span>
+    {% elif booking.booking_status == "Cancelled" %}
+    <span class="text-danger">Cancelled</span>
+    {% endif %}
+    </td>
+
+    <td>
+        {% if booking.booking_status == "Booked" %}
+            <a href="{{ url_for('cancel_booking', booking_id=booking.booking_id) }}" class="btn btn-danger btn-sm">Cancel</a>
+        {% endif %}
+    </td>
+
+</tr>
 {% endfor %}
 
 </table>

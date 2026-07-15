@@ -1,14 +1,18 @@
 {% extends "base.html" %}
-
 {% block content %}
 
-<h2>My Treks</h2>
+<h2 class="text-center">My Treks</h2>
 
-<table border="1">
+<div>
+    <a href="{{url_for('staff_dashboard')}}" class="btn btn-secondary">Dashboard</a>
+</div>
 
-<tr>
+<table class="table table-bordered table-striped">
+
+<tr class="table-dark">
     <th>ID</th>
     <th>Trek Name</th>
+    <th>Description</th>
     <th>Location</th>
     <th>Status</th>
     <th>Available Slots</th>
@@ -16,21 +20,17 @@
 </tr>
 
 {% for trek in all_treks %}
-
 <tr>
-
 <td>{{ trek.trek_id }}</td>
 <td>{{ trek.trek_name }}</td>
+<td>{{trek.trek_description}}</td>
 <td>{{ trek.location }}</td>
 <td>{{ trek.status }}</td>
 <td>{{ trek.available_slots }}</td>
-
 <td>
-    <a href="{{ url_for('staff_manage_trek', trek_id=trek.trek_id) }}">Manage</a>
+    <a href="{{ url_for('staff_manage_trek', trek_id=trek.trek_id) }}" class="btn btn-warning">Manage</a>
 </td>
-
 </tr>
-
 {% endfor %}
 
 </table>

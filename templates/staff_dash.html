@@ -1,17 +1,75 @@
 {% extends "base.html" %}
-
 {% block content %}
 
-<h2>Staff Dashboard</h2>
+<h2 class="text-center">Staff Dashboard</h2>
+<h3 class="text-center">Welcome {{session['staff_name']}}</h3>
 
-<p>Total Assigned Treks : {{ total_treks }}</p>
+<nav>
+<a href="{{ url_for('staff_treks') }}" class="btn btn-success">My Treks</a>
+<a href="{{ url_for('staff_profile') }}" class="btn btn-info">My Profile</a>
+</nav>
 
-<p>Total Participants : {{ total_participants }}</p>
+<div class="row text-center mb-4">
+<h3 class="text-center mb-4">Statistics</h3>
 
-<p>Open Treks : {{ open_treks }}</p>
+<div class="col">
+<div class="border border-dark rounded p-3 bg-primary text-white">
 
-<a href="{{ url_for('staff_treks') }}">My Treks</a>
-<a href="{{ url_for('staff_profile') }}">My Profile</a>
-<a href="{{ url_for('logout') }}">Logout</a>
+<h5>Total Assigned Treks</h5>
+<h2>{{ total_treks }}</h2>
+
+</div>
+</div>
+
+<div class="col">
+<div class="border border-dark rounded p-3 bg-success text-white">
+
+<h5>Total Participants</h5>
+<h2>{{ total_participants }}</h2>
+
+</div>
+</div>
+
+<div class="col">
+<div class="border border-dark rounded p-3 bg-danger text-white">
+
+<h5>Open Treks</h5>
+<h2>{{ open_treks }}</h2>
+
+</div>
+</div>
+
+</div>
+
+
+<table class="table table-bordered table-striped">
+
+<tr class="table-dark">
+
+    <th>ID</th>
+    <th>Trek Name</th>
+    <th>Description</th>
+    <th>Location</th>
+    <th>Status</th>
+    <th>Available Slots</th>
+
+</tr>
+
+{% for trek in assigned_treks %}
+<tr>
+
+<td>{{ trek.trek_id }}</td>
+<td>{{ trek.trek_name }}</td>
+<td>{{trek.trek_description}}</td>
+<td>{{ trek.location }}</td>
+<td>{{ trek.status }}</td>
+<td>{{ trek.available_slots }}</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
 
 {% endblock %}

@@ -1,18 +1,25 @@
 {% extends 'base.html' %}
-
 {% block content %}
 
-<h2>Manage Staff</h2>
-<a href="{{ url_for('admin_dashboard') }}">Home</a> 
-<a href="{{ url_for('pending_staff') }}">Pending</a> |
-<a href="{{ url_for('approved_staff_page') }}">Approved</a> |
-<a href="{{ url_for('blocked_staff_page') }}">Blacklist</a>
+<h2 class="text-center mb-4">Manage Staff</h2>
 
-<br><br>
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Dashboard</a> 
+<a href="{{ url_for('pending_staff') }}" class="btn btn-warning">Pending</a> 
+<a href="{{ url_for('approved_staff_page') }}" class="btn btn-success">Approved</a> 
+<a href="{{ url_for('blocked_staff_page') }}" class="btn btn-danger">Blacklist</a> <br><br>
 
-<table border="1">
 
-<tr>
+<form method="GET"> 
+    <input type="text"
+           name="search"
+           placeholder="Search Staff" class="form-control mb-4">
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+
+<table class="table table-bordered table-striped table-hover mt-3">
+
+<tr class="table-dark">
     <th>ID</th>
     <th>Name</th>
     <th>Email</th>
@@ -23,34 +30,35 @@
 </tr>
 
 {% for staff in all_staff %}
-
 <tr>
-
     <td>{{ staff.staff_id }}</td>
     <td>{{ staff.staff_name }}</td>
     <td>{{ staff.staff_email }}</td>
     <td>{{ staff.staff_phone }}</td>
     <td>{{ staff.gender }}</td>
     <td>{{ staff.status }}</td>
-
     <td>
-
         {% if page == "pending" %}
-            <a href="{{ url_for('approve_staff', staff_id=staff.staff_id) }}">
+            <a href="{{ url_for('approve_staff', staff_id=staff.staff_id) }}" class="btn btn-success btn-sm">
                 Accept
             </a>
-            <a href="{{ url_for('block_staff', staff_id=staff.staff_id) }}">
+            <a href="{{ url_for('block_staff', staff_id=staff.staff_id) }}" class="btn btn-danger btn-sm">
                 Reject
             </a>
         {% elif page == "approved" %}
-            <a href="{{url_for('block_staff',staff_id=staff.staff_id)}}">Block</a>
+            <a href="{{url_for('block_staff',staff_id=staff.staff_id)}}" class="btn btn-danger btn-sm">
+                Block
+            </a>
         {% elif page == "blocked" %}
-            <a href="{{ url_for('approve_staff', staff_id=staff.staff_id) }}">
+            <a href="{{ url_for('approve_staff', staff_id=staff.staff_id) }}" class="btn btn-success btn-sm">
                 Accept
             </a>
         {% endif %}
     </td>
+
 </tr>
 {% endfor %}
+
 </table>
+
 {% endblock %}

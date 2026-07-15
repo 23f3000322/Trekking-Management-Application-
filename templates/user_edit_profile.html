@@ -1,33 +1,42 @@
 {% extends "base.html" %}
 {% block content %}
 
-<h2>Edit Profile</h2>
-<form method="POST">
+<h2 class="text-center mb-4">Edit Profile</h2>
+
+<form method="POST" class="w-50 mx-auto">
+
 <label>Name</label><br>
-<input type="text" name="user_name" value="{{ user.user_name }}" required>
+<input type="text" name="user_name" value="{{ user.user_name }}" class="form-control" required>
 <br>
 
 <label>Email</label><br>
-<input type="email" value="{{ user.user_email }}" readonly>
+<input type="email" value="{{ user.user_email }}" class="form-control" readonly>
 <br>
 
 <label>Phone</label><br>
-<input type="text" name="user_phone" value="{{ user.user_phone }}" required>
+<input type="text" name="user_phone" value="{{ user.user_phone }}" class="form-control" required>
 <br>
 
 <label>Age</label><br>
-<input type="number" name="age" value="{{ user.age }}" required>
+<input type="number" name="age" value="{{ user.age }}" class="form-control" required>
 <br>
 
 <label>Gender</label><br>
 
-<select name="gender">
+<select name="gender" class="form-select">
+
 <option value="Male" {% if user.gender=="Male" %}selected{% endif %}>Male</option>
 <option value="Female" {% if user.gender=="Female" %}selected{% endif %}>Female</option>
 <option value="Other" {% if user.gender=="Other" %}selected{% endif %}>Other</option>
+
 </select>
 <br>
-<button type="submit">Update Profile</button>
+
+<div class="mt-3">
+    <button type="submit" class="btn btn-success">Save Changes</button>
+    <a href="{{url_for('user_profile')}}" class="btn btn-secondary">Cancel</a>
+</div>
+
 </form>
 
 {% endblock %}

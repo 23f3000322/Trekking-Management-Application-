@@ -2,37 +2,76 @@
 
 {% block content %}
 
-<main>
-    <section>
-    <h1>Register as Staff</h1>
+<main class="container">
+
+    <section style="max-width:700px; margin:auto;">
+
+    <h2 class="text-center">Staff Registration</h2>
+
     <form action="{{url_for('staff_register')}}" method="POST">
+
         <label for="full_name">Enter Your Full Name:</label>
-        <input type="text" id="full_name" name="staff_name" required> <br>
+        <input type="text" id="full_name" name="staff_name" class="form-control" required> <br>
 
         <label for="staff_email">Email:</label>
-        <input type="email" id="staff_email" name="staff_email" placeholder="abc@gmail.com" required> <br>
+        <input type="email" id="staff_email" name="staff_email" placeholder="abc@gmail.com" class="form-control" required> <br>
 
         <label for="staff_phone">Contact:</label>
-        <input type="text" id="staff_phone" name="staff_phone" required> <br>
+        <input type="text" id="staff_phone" name="staff_phone" class="form-control" required> <br>
          
         <p>Select Your Gender:</p>
         <label for="male">Male</label>
-        <input type="radio" id="male" name="staff_gender" value="male" required> <br>
+        <input type="radio" id="male" name="staff_gender" value="Male" class="form-check-input" required> <br>
+
         <label for="female">Female</label>
-        <input type="radio" id="female" name="staff_gender" value="female" required> <br>
+        <input type="radio" id="female" name="staff_gender" value="Female" class="form-check-input" required> <br> <br>
 
         <label for="set-password">Password:</label>
-        <input type="password" id="set-password" name="staff_password" required>
+        <input type="password" id="set-password" name="staff_password" minlength="8" class="form-control" required>
+        <input type="checkbox" onclick="showPassword()">Show Password <br> <br>
 
         <label for="confirm-password">Confirm Password:</label>
-        <input type="password" id="confirm-password" name="confirm_password" required>
+        <input type="password" id="confirm-password" name="confirm_password" minlength="8" class="form-control" required>
+        <input type="checkbox" onclick="showpassword()">Show Password <br>
 
-        <button type="submit" id="submit">Register</button>
+        <button type="submit" id="submit" class="btn btn-primary">Register</button>
+
     </form>
 
     <p>Already Have an account?</p>
-    <a href="{{ url_for('login') }}">Login</a>
+
+    <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+
     </section>
+    
 </main>
+
+<script>
+function showPassword() {
+
+    var x = document.getElementById("set-password");
+
+    if (x.type === "password") {
+        x.type = "text";
+    } else {
+        x.type = "password";
+    }
+
+}
+</script>
+
+<script>
+function showpassword() {
+
+    var x = document.getElementById("confirm-password");
+
+    if (x.type === "password") {
+        x.type = "text";
+    } else {
+        x.type = "password";
+    }
+
+}
+</script>
 
 {% endblock %}

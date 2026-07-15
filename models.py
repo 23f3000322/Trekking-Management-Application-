@@ -26,7 +26,7 @@ class Staff(db.Model):
     staff_password = db.Column(db.String(100), nullable=False)
     staff_phone = db.Column(db.String(100), unique=True,  nullable=False)
     gender = db.Column(db.String(50), nullable=False)
-    status = db.Column(db.String(100), nullable=False , default='pending')
+    status = db.Column(db.String(100), nullable=False , default='Pending')
     is_approved = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime , default=datetime.utcnow)
     

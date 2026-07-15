@@ -1,34 +1,39 @@
 {% extends "base.html" %}
-
 {% block content %}
+<h2 class="text-center">My Profile</h2>
 
-<h2>My Profile</h2>
 
-<form method="POST">
+<form method="POST" class="w50 mx-auto">
 
     <label>Name</label><br>
     <input type="text"
            name="staff_name"
-           value="{{ staff.staff_name }}"><br><br>
+           value="{{ staff.staff_name }}"
+           class="form-control">
 
     <label>Email</label><br>
     <input type="email"
            name="staff_email"
-           value="{{ staff.staff_email }}"><br><br>
+           value="{{ staff.staff_email }}"
+           class="form-control">
 
     <label>Phone</label><br>
     <input type="text"
            name="staff_phone"
-           value="{{ staff.staff_phone }}"><br><br>
+           value="{{ staff.staff_phone }}"
+           class="form-control">
 
     <label>Gender</label><br>
     <input type="text"
            name="gender"
-           value="{{ staff.gender }}"><br><br>
+           value="{{ staff.gender }}"
+           class="form-control">
 
-    <button type="submit">
+    <button type="submit" class="btn btn-success">
         Update Profile
     </button>
+
+<a href="{{url_for('staff_dashboard')}}" class="btn btn-secondary">Cancel</a>
 
 </form>
 
